@@ -6,7 +6,7 @@
 /*   By: haenneiy <haenneiy@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 15:37:37 by haenneiy          #+#    #+#             */
-/*   Updated: 2026/12/29 15:54:43 by haenneiy         ###   ########.fr       */
+/*   Updated: 2026/12/29 21:21:30 by haenneiy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,3 +32,6 @@ typedef struct s_chunk
     int min_rank;
     int max_rank;
 }   t_chunk;
+
+void	ft_rank(t_stack *a);
+double	ft_disorder(t_stack *a);
