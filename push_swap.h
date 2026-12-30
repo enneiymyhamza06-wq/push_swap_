@@ -6,7 +6,7 @@
 /*   By: haenneiy <haenneiy@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 15:37:37 by haenneiy          #+#    #+#             */
-/*   Updated: 2026/12/29 21:21:30 by haenneiy         ###   ########.fr       */
+/*   Updated: 2026/12/29 23:52:40 by haenneiy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@ typedef struct disorder
 
 typedef struct stack{
     t_node *top;
+    int size;
 }t_stack;
 
 typedef struct s_chunk
