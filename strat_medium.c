@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   strat_medium.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: haenneiy <haenneiy@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 10:32:36 by haenneiy          #+#    #+#             */
-/*   Updated: 2026/12/30 00:12:56 by haenneiy         ###   ########.fr       */
+/*   Updated: 2026/12/30 11:40:44 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,16 +96,27 @@ void chunk (t_stack *a,t_chunk *chunk)
     chunk->chunk_index = chunk_index;
 }
 
-void push_chunk(t_stack *a,t_stack *b,t_chunk *details_dyl_chunk)
+void push_chunk_l_b(t_stack *a,t_stack *b,t_chunk *details_dyl_chunk)
 {
     t_node *w;
+    int ch7al_ba9i;
+    ch7al_ba9i = 0;
     w = a->top;
-    while (w)
+    ch7al_ba9i = details_dyl_chunk->max_rank - details_dyl_chunk->min_rank +1;
+    while (w && ch7al_ba9i > 0)
     {
-        w->rank = w->rank;
         if (tcheck_chunk_rank(w->rank,details_dyl_chunk->min_rank,details_dyl_chunk->max_rank) == 1)
-            w->rank = b->top;
+        {
+            pb(a,b);
+            ch7al_ba9i--;
+        }else
+        ra(a,b);   
         w = w->next;
     }
+    
+}
+
+void push_back_l_a(t_stack *a, t_stack *b)
+{
     
 }
