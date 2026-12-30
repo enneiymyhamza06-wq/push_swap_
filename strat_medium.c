@@ -6,7 +6,7 @@
 /*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 10:32:36 by haenneiy          #+#    #+#             */
-/*   Updated: 2026/12/30 11:40:44 by hamza            ###   ########.fr       */
+/*   Updated: 2026/12/30 12:01:55 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,7 +94,19 @@ void chunk (t_stack *a,t_chunk *chunk)
     chunk->max_rank = max_rank;
     chunk->min_rank = min_rank;
     chunk->chunk_index = chunk_index;
+
+    while (chunk_index < ch7al_mn_chunk_kayn)
+    {
+        get_chunk_range(chunk_index, size_li_wst_chunk, &min_rank, &max_rank);
+        chunk->min_rank = min_rank;
+        chunk->max_rank = max_rank;
+        chunk->chunk_index = chunk_index;
+        push_chunk(a, b, chunk);
+        chunk_index++;
+    }
+    push_back(a, b);
 }
+
 
 void push_chunk_l_b(t_stack *a,t_stack *b,t_chunk *details_dyl_chunk)
 {
@@ -116,7 +128,23 @@ void push_chunk_l_b(t_stack *a,t_stack *b,t_chunk *details_dyl_chunk)
     
 }
 
-void push_back_l_a(t_stack *a, t_stack *b)
+void push_back(t_stack *a, t_stack *b)
 {
-    
+    t_node *w;
+    int kbir;
+
+    while (b->top)
+    {
+        w = b->top;
+        kbir = w->rank;
+        while (w)
+        {
+            if (w->rank > kbir)
+                kbir = w->rank;
+            w = w->next;
+        }
+        while (b->top->rank != kbir)
+            rb(b);
+        pa(a, b);
+    }
 }
