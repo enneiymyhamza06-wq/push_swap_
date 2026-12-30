@@ -6,7 +6,7 @@
 /*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 10:32:36 by haenneiy          #+#    #+#             */
-/*   Updated: 2026/12/30 12:01:55 by hamza            ###   ########.fr       */
+/*   Updated: 2026/12/30 12:16:01 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,9 +60,46 @@ void get_chunk_range(int chunk_index, int chunk_size, int *min_rank, int *max_ra
 	*max_rank = *min_rank + chunk_size - 1;
 }
 
-void chunk (t_stack *a,t_chunk *chunk)
+void push_chunk_l_b(t_stack *a,t_stack *b,t_chunk *details_dyl_chunk)
 {
-    if (a == NULL || chunk == NULL)
+    int ch7al_ba9i;
+    ch7al_ba9i = 0;
+    ch7al_ba9i = details_dyl_chunk->max_rank - details_dyl_chunk->min_rank +1;
+    while (a->top && ch7al_ba9i > 0)
+    {
+        if (in_chunk(a->top->rank,details_dyl_chunk->min_rank,details_dyl_chunk->max_rank) == 1)
+        {
+            pb(a,b);
+            ch7al_ba9i--;
+        }else
+        ra(a);   
+    }
+}
+
+void push_back(t_stack *a, t_stack *b)
+{
+    t_node *w;
+    int kbir;
+
+    while (b->top)
+    {
+        w = b->top;
+        kbir = w->rank;
+        while (w)
+        {
+            if (w->rank > kbir)
+                kbir = w->rank;
+            w = w->next;
+        }
+        while (b->top->rank != kbir)
+            rb(b);
+        pa(a, b);
+    }
+}
+
+void chunk(t_stack *a, t_stack *b, t_chunk *chunk)
+{
+    if (a == NULL || b == NULL || chunk == NULL)
         return;
 
     int min_rank;
@@ -101,50 +138,8 @@ void chunk (t_stack *a,t_chunk *chunk)
         chunk->min_rank = min_rank;
         chunk->max_rank = max_rank;
         chunk->chunk_index = chunk_index;
-        push_chunk(a, b, chunk);
+        push_chunk_l_b(a, b, chunk);
         chunk_index++;
     }
     push_back(a, b);
-}
-
-
-void push_chunk_l_b(t_stack *a,t_stack *b,t_chunk *details_dyl_chunk)
-{
-    t_node *w;
-    int ch7al_ba9i;
-    ch7al_ba9i = 0;
-    w = a->top;
-    ch7al_ba9i = details_dyl_chunk->max_rank - details_dyl_chunk->min_rank +1;
-    while (w && ch7al_ba9i > 0)
-    {
-        if (tcheck_chunk_rank(w->rank,details_dyl_chunk->min_rank,details_dyl_chunk->max_rank) == 1)
-        {
-            pb(a,b);
-            ch7al_ba9i--;
-        }else
-        ra(a,b);   
-        w = w->next;
-    }
-    
-}
-
-void push_back(t_stack *a, t_stack *b)
-{
-    t_node *w;
-    int kbir;
-
-    while (b->top)
-    {
-        w = b->top;
-        kbir = w->rank;
-        while (w)
-        {
-            if (w->rank > kbir)
-                kbir = w->rank;
-            w = w->next;
-        }
-        while (b->top->rank != kbir)
-            rb(b);
-        pa(a, b);
-    }
 }
